@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raazio landing page</title>
+<meta name="description" content="Raazio: DPDP consent banner, privacy notice and data-rights requests for websites you code yourself. Free open-source core, hosted plans from ₹499 a month.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#04140d);
+  --ink:light-dark(#0b0b0b,#eef7f2);
+  --soft:light-dark(#4a4a4a,#a9c4b7);
+  --green:light-dark(#00a86b,#00a86b);
+  --deep:light-dark(#007a4e,#5fe0ad);
+  --pink:light-dark(#ffd6e0,#3a1f27);
+  --line:light-dark(#0b0b0b,#2f5a47);
+  --card:light-dark(#ffffff,#0a2218)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,56px);letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.01em}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(40px,6vw,88px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--ink);font-weight:700;text-decoration:none}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+
+/* nav */
+nav{border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
+.mark{font-weight:800;font-size:28px;letter-spacing:-.03em;text-decoration:none}
+.mark i{font-style:normal;color:var(--green)}
+nav ul{display:flex;gap:20px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{text-decoration:none;font-weight:500}
+@media(max-width:640px){nav ul{display:none}nav .btn{margin-left:auto}}
+
+/* hero: the box label */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);border-bottom:2px solid var(--line)}
+.hero .say{padding:clamp(32px,5vw,72px) max(16px,4vw);display:flex;flex-direction:column;gap:22px;justify-content:center}
+.hero .say p{font-size:19px;color:var(--soft);max-width:34em}
+.tag{align-self:flex-start;background:var(--pink);color:var(--ink);padding:6px 12px;border-radius:6px;font-weight:700;font-size:14px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.show{background:var(--green);padding:clamp(24px,4vw,56px);display:grid;gap:16px;align-content:center;border-left:2px solid var(--line)}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.show{border-left:0;border-top:2px solid var(--line)}}
+
+.browser{background:#fff;color:#111;border:2px solid #0b0b0b;border-radius:14px;overflow:hidden;box-shadow:10px 10px 0 #0b0b0b}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:2px solid #0b0b0b;background:#f3f3f1}
+.bar b{width:11px;height:11px;border-radius:50%;background:#0b0b0b;opacity:.25}
+.bar span{margin-left:10px;flex:1;background:#fff;border:1px solid #ccc;border-radius:999px;padding:3px 12px;font-size:13px;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{padding:18px;background:linear-gradient(#fafaf7,#f1efe9)}
+.shop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800}
+.shop small{font-weight:500;color:#666}
+.lines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.lines div{height:54px;border-radius:8px;background:#e4e1d8}
+raazio-consent{--raazio-accent:#00a86b;--raazio-font:"Schibsted Grotesk",system-ui,sans-serif;display:block}
+.under{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.langs{display:flex;gap:8px}
+.langs button,.reset{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #0b0b0b;background:#fff;color:#0b0b0b;cursor:pointer}
+.langs button[aria-pressed=true]{background:#0b0b0b;color:#fff}
+.reset{background:transparent;border-color:#0b0b0b}
+.record{background:var(--pink);color:#0b0b0b;border:2px solid #0b0b0b;border-radius:12px;padding:12px 14px;font-size:14px}
+.record b{display:block;margin-bottom:4px}
+.record code{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;display:block}
+.note{font-size:13px;color:#063;font-weight:500}
+
+/* dates */
+.dates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.dates div{padding:22px;border-right:2px solid var(--line)}
+.dates div:last-child{border-right:0;background:var(--green);color:#fff}
+.dates strong{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;margin-bottom:8px}
+@media(max-width:760px){.dates{grid-template-columns:1fr}.dates div{border-right:0;border-bottom:2px solid var(--line)}.dates div:last-child{border-bottom:0}}
+.fine{color:var(--soft);font-size:15px;margin-top:16px;max-width:60em}
+
+/* duties */
+.duties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:28px}
+.duties div{border:2px solid var(--line);border-radius:12px;padding:18px;background:var(--card)}
+.duties h3{margin-bottom:6px}
+.duties p{color:var(--soft)}
+.duties span{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--deep)}
+
+/* free vs paid */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:2px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.split>div{padding:clamp(20px,3vw,36px)}
+.split>div+div{background:var(--pink);color:#0b0b0b;border-left:2px solid var(--line)}
+.split ul{margin:16px 0 0;padding-left:20px;display:grid;gap:8px}
+@media(max-width:760px){.split{grid-template-columns:1fr}.split>div+div{border-left:0;border-top:2px solid var(--line)}}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:28px}
+.plan{border:2px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
+.plan.pick{background:var(--green);color:#fff;border-color:var(--green)}
+.price{font-size:36px;font-weight:800;line-height:1}
+.price small{font-size:15px;font-weight:500}
+.plan p{font-size:15px}
+.plan .yr{font-size:14px;opacity:.85}
+.setup{margin-top:16px;border:2px dashed var(--line);border-radius:14px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.setup strong{font-size:22px}
+
+/* code */
+.code{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+@media(max-width:860px){.code{grid-template-columns:1fr}}
+pre{margin:0;background:#0b0b0b;color:#e9fff4;border-radius:14px;padding:20px;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-x:auto}
+pre .c{color:#7fdcb5}
+.copy{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;margin-bottom:10px}
+
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;padding-block:36px}
+footer p{max-width:46em;font-size:15px;opacity:.85}
+footer .mark i{color:var(--green)}
+@media(prefers-reduced-motion:no-preference){.browser{transition:transform .2s}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="mark" href="#top">raazio<i>.</i></a>
+    <ul>
+      <li><a href="#dates">Dates</a></li>
+      <li><a href="#duties">What you need</a></li>
+      <li><a href="#free">Free kit</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a class="btn" href="#pricing">See plans</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="say">
+    <span class="tag">DPDP Act 2023 and Rules 2025</span>
+    <h1>Consent and privacy for websites you code yourself</h1>
+    <p>A consent banner, a privacy notice and a data-rights request form for React, Next.js and plain HTML sites. The code is free and open source. Pay only if you want us to keep the records for you.</p>
+    <div class="ctas">
+      <a class="btn main" href="#free">Get the free kit</a>
+      <a class="btn" href="#pricing">Hosted plans from ₹499</a>
+    </div>
+  </div>
+  <div class="show">
+    <div class="browser">
+      <div class="bar"><b></b><b></b><b></b><span>yourshop.in/checkout</span></div>
+      <div class="site">
+        <div class="shop">Your shop <small>Sample site</small></div>
+        <div class="lines"><div></div><div></div><div></div></div>
+        <raazio-consent id="demo" mode="inline" site="yourshop-demo" policy-url="#duties" lang="en"></raazio-consent>
+      </div>
+    </div>
+    <div class="under">
+      <div class="langs" role="group" aria-label="Banner language">
+        <button id="en" type="button" aria-pressed="true">English</button>
+        <button id="hi" type="button" aria-pressed="false">हिन्दी</button>
+      </div>
+      <button class="reset" id="withdraw" type="button">Withdraw consent</button>
+    </div>
+    <div class="record" aria-live="polite">
+      <b>Consent record</b>
+      <code id="log">Press a button on the banner to see the record it saves.</code>
+    </div>
+    <p class="note">This banner is the real component, running live in this page.</p>
+  </div>
+</header>
+
+<section class="band" id="dates">
+  <div class="wrap">
+    <h2>Most duties start on 13 May 2027</h2>
+    <div class="dates">
+      <div><strong>13 Nov 2025</strong>DPDP Rules 2025 notified (G.S.R. 846(E)).</div>
+      <div><strong>13 Nov 2026</strong>Rules for registered consent managers start.</div>
+      <div><strong>13 May 2027</strong>Notice, consent, security, breach, erasure and rights duties start for every business.</div>
+    </div>
+    <p class="fine">Any business that collects personal data online counts as a Data Fiduciary, and no size exemption has been notified so far. Penalties go up to ₹250 crore for weak security, ₹200 crore for breach-notice or children's data failures and ₹50 crore for other breaches.</p>
+  </div>
+</section>
+
+<section class="band" id="duties" style="padding-top:0">
+  <div class="wrap">
+    <h2>What a small website needs, and how Raazio covers it</h2>
+    <div class="duties" id="dutyList"></div>
+  </div>
+</section>
+
+<section class="band" id="free" style="padding-top:0">
+  <div class="wrap">
+    <h2>The code is free. The proof is the paid part.</h2>
+    <div class="split">
+      <div>
+        <h3>Free, open source (MIT)</h3>
+        <ul>
+          <li>Consent banner as a web component, with React, Next.js and script-tag builds</li>
+          <li>Privacy notice generator in English and Hindi</li>
+          <li>Data-rights request form</li>
+          <li>Store consent in your own database</li>
+          <li>Basic breach notice templates</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Paid, hosted by us</h3>
+        <ul>
+          <li>Append-only consent log kept for 1 year or more, with PDF and CSV audit export</li>
+          <li>Request inbox with 90-day deadline tracking and email reminders</li>
+          <li>Notices in all 22 scheduled languages, updated when the Rules change</li>
+          <li>Ready-to-send breach templates and affected-user export</li>
+          <li>Parental consent flow, and one dashboard for agencies</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing" style="padding-top:0">
+  <div class="wrap">
+    <h2>Plans in rupees, per month</h2>
+    <div class="plans" id="planList"></div>
+    <div class="setup">
+      <div><strong>Setup service: ₹4,999 per site, one time</strong><br>We install the kit on your site and write your privacy notice.</div>
+      <a class="btn" href="#top">Ask for setup</a>
+    </div>
+    <p class="fine">Prices are before 18% GST and are planned launch prices.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap code">
+    <div>
+      <h2>Two lines on any site</h2>
+      <p class="fine">Add the script and the tag. Raazio saves each choice with a time, the purposes and the notice version, and fires an event your code can listen to. Point it at your own endpoint, or at ours on a hosted plan. The npm package goes live with v0.1.</p>
+    </div>
+    <div>
+      <button class="copy" id="copy" type="button">Copy</button>
+      <pre id="snippet"><span class="c">&lt;!-- 1. Load Raazio --&gt;</span>
+&lt;script src="https://cdn.jsdelivr.net/npm/raazio"&gt;&lt;/script&gt;
+
+<span class="c">&lt;!-- 2. Show the banner --&gt;</span>
+&lt;raazio-consent site="my-shop" policy-url="/privacy"&gt;&lt;/raazio-consent&gt;
+
+<span class="c">&lt;!-- 3. Check consent before loading analytics --&gt;</span>
+&lt;script&gt;
+  if (Raazio.allows('analytics')) loadAnalytics();
+&lt;/script&gt;</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="mark" href="#top">raazio<i>.</i></a>
+      <p>A Snap Technologies product, made in India.</p>
+    </div>
+    <p>Raazio helps you meet DPDP duties. It is not legal advice and does not make a website compliant on its own. Check your notice and processes with a lawyer. Raazio is not a registered Consent Manager under Rule 4.</p>
+  </div>
+</footer>
+
+<script src="raazio.js"></script>
+<script>
+{
+  const duties = [
+    ['Notice', 'A plain notice listing each piece of data and why you collect it, in English or any of the 22 scheduled languages.', 'Notice generator'],
+    ['Consent', 'A clear yes for each purpose. Withdrawing must be as easy as giving.', 'Per-purpose banner and withdraw link'],
+    ['Contact', 'Show who people can contact about their data.', 'Contact block in notice and footer'],
+    ['Rights', 'Let people ask for access, correction, erasure and a nominee. Answer grievances within 90 days.', 'Request form and inbox'],
+    ['Security', 'Protect data and keep logs for at least 1 year.', 'Tamper-evident consent log'],
+    ['Breach', 'Tell affected people without delay, and the Board within 72 hours.', 'Breach notice templates'],
+    ['Erasure', 'Delete data once its purpose is done.', 'Erasure requests and retention settings'],
+    ['Children', 'Verifiable parental consent, and no tracking aimed at children.', 'Parental consent flow (paid)']
+  ];
+  document.getElementById('dutyList').innerHTML = duties.map(([h, p, k]) =>
+    `<div><h3>${h}</h3><p>${p}</p><span>${k}</span></div>`).join('');
+
+  const plans = [
+    ['Self-host', '₹0', '', 'The open-source core on GitHub and npm. You run it.'],
+    ['Hosted Free', '₹0', '', '1 site, 500 consents and 5 requests a month, small badge.'],
+    ['Starter', '₹499', 'or ₹4,999 a year', '1 site, 10,000 consents a month, rights inbox, audit export, English and Hindi.', true],
+    ['Business', '₹1,499', 'or ₹14,999 a year', '3 sites, all 22 languages, breach templates, custom domain.'],
+    ['Agency', '₹3,999', 'or ₹39,999 a year', '15 client sites, one dashboard, white label, client reports.']
+  ];
+  document.getElementById('planList').innerHTML = plans.map(([n, p, y, d, pick]) =>
+    `<div class="plan${pick ? ' pick' : ''}"><h3>${n}</h3><div class="price">${p}${p !== '₹0' ? '<small> /month</small>' : ''}</div>${y ? `<div class="yr">${y}</div>` : ''}<p>${d}</p></div>`).join('');
+
+  const demo = document.getElementById('demo');
+  const log = document.getElementById('log');
+  const show = r => { log.textContent = r ? JSON.stringify(r, null, 2) : 'No consent saved yet.'; };
+  if (window.Raazio && Raazio.get()) show(Raazio.get());
+  document.addEventListener('raazio:consent', e => show(e.detail));
+
+  const langs = ['en', 'hi'];
+  langs.forEach(l => document.getElementById(l).addEventListener('click', () => {
+    demo.setAttribute('lang', l);
+    langs.forEach(x => document.getElementById(x).setAttribute('aria-pressed', String(x === l)));
+  }));
+
+  document.getElementById('withdraw').addEventListener('click', () => {
+    if (window.Raazio) Raazio.withdraw();
+    show(null);
+  });
+
+  document.getElementById('copy').addEventListener('click', async e => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById('snippet').textContent);
+      e.target.textContent = 'Copied';
+    } catch { e.target.textContent = 'Copy failed'; }
+    setTimeout(() => { e.target.textContent = 'Copy'; }, 1500);
+  });
+}
+</script>
+</body>
+</html>

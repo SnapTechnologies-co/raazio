@@ -1,0 +1,12 @@
+{
+  "name": "raazio-monorepo",
+  "private": true,
+  "version": "0.1.0",
+  "description": "DPDP consent banner, privacy notice and data-rights tools for custom-coded websites",
+  "author": "Snap Technologies",
+  "license": "MIT",
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "site": "node scripts/copy-core.mjs && npx serve site"
+  }
+}

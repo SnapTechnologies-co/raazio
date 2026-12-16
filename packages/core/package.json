@@ -1,0 +1,11 @@
+{
+  "name": "raazio",
+  "version": "0.1.0",
+  "description": "DPDP consent banner as a framework-free web component",
+  "main": "src/raazio.js",
+  "browser": "src/raazio.js",
+  "files": ["src"],
+  "keywords": ["dpdp", "consent", "privacy", "india", "cookie-banner", "web-component"],
+  "author": "Snap Technologies",
+  "license": "MIT"
+}
